@@ -16,6 +16,20 @@ pdfkit-rs = "0.4"
 - macOS 11 or later. Some APIs need macOS 12, 13, 13.4 or 15; on older systems the bridge skips those write options or returns `None` or an error.
 - Xcode or the Swift toolchain: `build.rs` builds the Swift bridge with `swift build`.
 
+Build an `x86_64` macOS binary with a deployment target of macOS 11.0 or later. Rust builds
+`x86_64` macOS binaries for macOS 10.12 by default. With that target, the binary loads the Swift runtime
+through `@rpath` and stops at launch with an error such as
+`Library not loaded: @rpath/libswiftCore.dylib`. Set `MACOSX_DEPLOYMENT_TARGET=11.0` in the
+environment, or set it for the project in `.cargo/config.toml`:
+
+```toml
+[env]
+MACOSX_DEPLOYMENT_TARGET = "11.0"
+```
+
+Cargo does not link the binary again when only this variable changes, so run `cargo clean`
+after you set it.
+
 ## Threading and callbacks
 
 - PDFKit can call a `PdfDocumentDelegate` from a background queue, so delegates must be `Send`. Callbacks from different threads are serialized. A callback that PDFKit makes while the same thread is already inside the delegate (for example `unlock()` called from a delegate method) is not delivered, and class-name queries fall back to the default class.
