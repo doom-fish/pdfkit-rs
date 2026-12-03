@@ -9,7 +9,7 @@ description = "Safe Rust bindings for Apple's PDFKit framework — documents, pa
 authors = ["Per Johansson <per@doom.fish>"]
 keywords = ["pdf", "pdfkit", "macos", "apple", "document"]
 categories = ["api-bindings", "graphics", "os::macos-apis"]
-rust-version = "1.82"
+rust-version = "1.83"
 readme = "README.md"
 build = "build.rs"
 include = [
@@ -42,7 +42,7 @@ name = "pdfkit"
 crate-type = ["lib"]
 
 [dependencies]
-doom-fish-utils = { path = "../doom-fish-utils", version = ">=0.4.1, <0.5" }
+doom-fish-utils = { path = "../doom-fish-utils", version = "0.5.0" }
 libc = "0.2"
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
